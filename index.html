@@ -6,9 +6,83 @@
   <title>MatteKoden — Gratis matte for alle nivåer</title>
   <meta name="description" content="Norges beste gratis matteplattform. Interaktive oppgaver, AI-hjelp og forklaringer for ungdomsskole, VGS og universitet.">
   <link rel="stylesheet" href="css/style.css">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>∑</text></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>%E2%88%91</text></svg>">
 </head>
 <body>
+  <!-- Inline SVG icon defs -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+    <symbol id="i-lightning" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+    </symbol>
+    <symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>
+    </symbol>
+    <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+    </symbol>
+    <symbol id="i-university" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M2 20h20"/><path d="M5 20V10"/><path d="M19 20V10"/><path d="M9 20V10"/><path d="M15 20V10"/><path d="M12 2L2 8h20L12 2z"/>
+    </symbol>
+    <symbol id="i-sigma" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M18 4H6l6 8-6 8h12"/>
+    </symbol>
+    <symbol id="i-integral" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M14 4c-1.5 0-2.5 1-2.5 2.5v11c0 1.5-1 2.5-2.5 2.5"/><circle cx="14" cy="4" r="1" fill="currentColor" stroke="none"/><circle cx="9" cy="20" r="1" fill="currentColor" stroke="none"/>
+    </symbol>
+    <symbol id="i-bar-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="12" width="4" height="8" rx="1"/><rect x="10" y="6" width="4" height="14" rx="1"/><rect x="17" y="2" width="4" height="18" rx="1"/>
+    </symbol>
+    <symbol id="i-hash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="10" y1="3" x2="8" y2="21"/><line x1="16" y1="3" x2="14" y2="21"/>
+    </symbol>
+    <symbol id="i-nodes" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="18" r="3"/>
+      <line x1="9" y1="6" x2="15" y2="6"/><line x1="6" y1="9" x2="6" y2="15"/><line x1="18" y1="9" x2="18" y2="15"/><line x1="9" y1="18" x2="15" y2="18"/>
+      <line x1="8.5" y1="8.5" x2="15.5" y2="15.5"/>
+    </symbol>
+    <symbol id="i-calculator" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="4" y="2" width="16" height="20" rx="2"/><rect x="7" y="5" width="10" height="5" rx="1"/><circle cx="8.5" cy="14" r="0.8" fill="currentColor"/><circle cx="12" cy="14" r="0.8" fill="currentColor"/><circle cx="15.5" cy="14" r="0.8" fill="currentColor"/><circle cx="8.5" cy="17.5" r="0.8" fill="currentColor"/><circle cx="12" cy="17.5" r="0.8" fill="currentColor"/><circle cx="15.5" cy="17.5" r="0.8" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-grad-cap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3L1 9l11 6 9-4.91V17"/><path d="M5 13.18v4.82C5 18 8.13 21 12 21s7-3 7-3v-4.82"/>
+    </symbol>
+    <symbol id="i-atom" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/>
+      <ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/>
+    </symbol>
+    <symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
+    </symbol>
+    <symbol id="i-cube" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+      <polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/>
+    </symbol>
+    <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>
+    </symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+    </symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>
+    </symbol>
+    <symbol id="i-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>
+    </symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>
+    </symbol>
+    <symbol id="i-robot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="8" width="18" height="12" rx="3"/><line x1="12" y1="8" x2="12" y2="4"/><circle cx="12" cy="3" r="1"/><circle cx="9" cy="14" r="1.5" fill="currentColor"/><circle cx="15" cy="14" r="1.5" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-route" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="6" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="M9 5h4a4 4 0 0 1 0 8H7a4 4 0 0 0 0 8h8"/>
+    </symbol>
+    <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+    </symbol>
+  </svg>
+
   <!-- NAV -->
   <nav class="nav">
     <div class="nav-inner">
@@ -20,7 +94,7 @@
         <a href="#funksjoner">Funksjoner</a>
         <a href="fag/algebra/index.html">Algebra</a>
         <div class="nav-xp" id="navXp">
-          <span class="xp-icon">⚡</span>
+          <svg class="xp-icon" width="16" height="16"><use href="#i-lightning"/></svg>
           <span id="totalXp">0 XP</span>
         </div>
       </div>
@@ -47,20 +121,16 @@
         Interaktive oppgaver, steg-for-steg-forklaringer og en AI-tutor som svarer på alt. Fra ungdomsskole til universitet — på norsk.
       </p>
       <div class="hero-actions reveal reveal-delay-3">
-        <a href="#fag" class="btn-primary">
-          Kom i gang →
-        </a>
-        <a href="fag/algebra/index.html" class="btn-secondary">
-          Prøv Algebra
-        </a>
+        <a href="#fag" class="btn-primary">Kom i gang &rarr;</a>
+        <a href="fag/algebra/index.html" class="btn-secondary">Prøv Algebra</a>
       </div>
       <div class="hero-stats reveal reveal-delay-4">
         <div class="hero-stat">
-          <div class="hero-stat-value">9+</div>
+          <div class="hero-stat-value">17+</div>
           <div class="hero-stat-label">Fagområder</div>
         </div>
         <div class="hero-stat">
-          <div class="hero-stat-value">50+</div>
+          <div class="hero-stat-value">100+</div>
           <div class="hero-stat-label">Temaer</div>
         </div>
         <div class="hero-stat">
@@ -81,90 +151,238 @@
       <div class="section-label reveal">Fagområder</div>
       <h2 class="section-title reveal">Velg fag og begynn å øve</h2>
       <p class="section-desc reveal">
-        Fra grunnleggende algebra til avansert lineær algebra. Hvert tema har teori, interaktive oppgaver og quiz.
+        Fra 1P til universitetsmatte, fysikk, programmering og mer. Hvert tema har teori, interaktive oppgaver og quiz.
       </p>
       <div class="subject-grid">
-        <a href="fag/algebra/index.html" class="subject-card reveal" style="--card-accent: var(--accent-green)">
-          <div class="subject-card-icon">∑</div>
+
+        <!-- Matematikk — Blandet -->
+        <div class="subject-card locked reveal" style="--card-accent: var(--accent-green)" data-path="blandet">
+          <span class="coming-soon">Kommer snart</span>
+          <div class="subject-card-icon"><svg width="28" height="28"><use href="#i-target"/></svg></div>
+          <h3>Matematikk — Blandet</h3>
+          <p>Blandede oppgaver på tvers av alle temaer og nivåer</p>
+          <div class="subject-card-meta">
+            <span><svg width="14" height="14"><use href="#i-layers"/></svg> Alle nivåer</span>
+          </div>
+          <div class="subject-card-path" onclick="event.preventDefault();event.stopPropagation();openPath('blandet')"><svg width="14" height="14"><use href="#i-route"/></svg> Se læringssti</div>
+        </div>
+
+        <!-- 1P -->
+        <div class="subject-card locked reveal reveal-delay-1" style="--card-accent: var(--accent-cyan)" data-path="1p">
+          <span class="coming-soon">Kommer snart</span>
+          <div class="subject-card-icon"><svg width="28" height="28"><use href="#i-book"/></svg></div>
+          <h3>1P — Matematikk</h3>
+          <p>Praktisk matematikk: økonomi, statistikk, funksjoner og geometri</p>
+          <div class="subject-card-meta">
+            <span><svg width="14" height="14"><use href="#i-layers"/></svg> VG1</span>
+          </div>
+          <div class="subject-card-path" onclick="event.preventDefault();event.stopPropagation();openPath('1p')"><svg width="14" height="14"><use href="#i-route"/></svg> Se læringssti</div>
+        </div>
+
+        <!-- 1T -->
+        <div class="subject-card locked reveal reveal-delay-2" style="--card-accent: var(--accent-purple)" data-path="1t">
+          <span class="coming-soon">Kommer snart</span>
+          <div class="subject-card-icon"><svg width="28" height="28"><use href="#i-book"/></svg></div>
+          <h3>1T — Matematikk</h3>
+          <p>Teoretisk matematikk: algebra, funksjoner, geometri og sannsynlighet</p>
+          <div class="subject-card-meta">
+            <span><svg width="14" height="14"><use href="#i-layers"/></svg> VG1</span>
+          </div>
+          <div class="subject-card-path" onclick="event.preventDefault();event.stopPropagation();openPath('1t')"><svg width="14" height="14"><use href="#i-route"/></svg> Se læringssti</div>
+        </div>
+
+        <!-- R1 -->
+        <div class="subject-card locked reveal" style="--card-accent: var(--accent-pink)" data-path="r1">
+          <span class="coming-soon">Kommer snart</span>
+          <div class="subject-card-icon"><svg width="28" height="28"><use href="#i-book"/></svg></div>
+          <h3>R1 — Matematikk</h3>
+          <p>Algebra, funksjoner, kombinatorikk, sannsynlighet og geometri</p>
+          <div class="subject-card-meta">
+            <span><svg width="14" height="14"><use href="#i-layers"/></svg> VG2</span>
+          </div>
+          <div class="subject-card-path" onclick="event.preventDefault();event.stopPropagation();openPath('r1')"><svg width="14" height="14"><use href="#i-route"/></svg> Se læringssti</div>
+        </div>
+
+        <!-- R2 -->
+        <div class="subject-card locked reveal reveal-delay-1" style="--card-accent: var(--accent-amber)" data-path="r2">
+          <span class="coming-soon">Kommer snart</span>
+          <div class="subject-card-icon"><svg width="28" height="28"><use href="#i-book"/></svg></div>
+          <h3>R2 — Matematikk</h3>
+          <p>Integrasjon, differensiallikninger, rekker og romgeometri</p>
+          <div class="subject-card-meta">
+            <span><svg width="14" height="14"><use href="#i-layers"/></svg> VG3</span>
+          </div>
+          <div class="subject-card-path" onclick="event.preventDefault();event.stopPropagation();openPath('r2')"><svg width="14" height="14"><use href="#i-route"/></svg> Se læringssti</div>
+        </div>
+
+        <!-- TMA4100 -->
+        <div class="subject-card locked reveal reveal-delay-2" style="--card-accent: var(--accent-green)" data-path="tma4100">
+          <span class="coming-soon">Kommer snart</span>
+          <div class="subject-card-icon"><svg width="28" height="28"><use href="#i-university"/></svg></div>
+          <h3>Matematikk 1 (TMA4100)</h3>
+          <p>NTNU: Grenser, derivasjon, integrasjon, rekker og differensiallikninger</p>
+          <div class="subject-card-meta">
+            <span><svg width="14" height="14"><use href="#i-layers"/></svg> Universitet</span>
+          </div>
+          <div class="subject-card-path" onclick="event.preventDefault();event.stopPropagation();openPath('tma4100')"><svg width="14" height="14"><use href="#i-route"/></svg> Se læringssti</div>
+        </div>
+
+        <!-- TMA4104 -->
+        <div class="subject-card locked reveal" style="--card-accent: var(--accent-cyan)" data-path="tma4104">
+          <span class="coming-soon">Kommer snart</span>
+          <div class="subject-card-icon"><svg width="28" height="28"><use href="#i-university"/></svg></div>
+          <h3>Matematikk 2 (TMA4104)</h3>
+          <p>NTNU: Lineær algebra, flervariabel kalkulus og vektoranalyse</p>
+          <div class="subject-card-meta">
+            <span><svg width="14" height="14"><use href="#i-layers"/></svg> Universitet</span>
+          </div>
+          <div class="subject-card-path" onclick="event.preventDefault();event.stopPropagation();openPath('tma4104')"><svg width="14" height="14"><use href="#i-route"/></svg> Se læringssti</div>
+        </div>
+
+        <!-- Algebra (active!) -->
+        <a href="fag/algebra/index.html" class="subject-card reveal reveal-delay-1" style="--card-accent: var(--accent-green)" data-path="algebra">
+          <div class="subject-card-icon"><svg width="28" height="28"><use href="#i-sigma"/></svg></div>
           <h3>Algebra</h3>
           <p>Uttrykk, likninger, faktorisering og formler</p>
           <div class="subject-card-meta">
-            <span>📘 5 temaer</span>
-            <span>✏️ 15 oppgaver</span>
+            <span><svg width="14" height="14"><use href="#i-layers"/></svg> 5 temaer</span>
+            <span><svg width="14" height="14"><use href="#i-pencil"/></svg> 15 oppgaver</span>
           </div>
+          <div class="subject-card-path" onclick="event.preventDefault();event.stopPropagation();openPath('algebra')"><svg width="14" height="14"><use href="#i-route"/></svg> Se læringssti</div>
         </a>
-        <div class="subject-card locked reveal reveal-delay-1" style="--card-accent: var(--accent-cyan)">
+
+        <!-- Analyse / Kalkulus -->
+        <div class="subject-card locked reveal reveal-delay-2" style="--card-accent: var(--accent-purple)" data-path="analyse">
           <span class="coming-soon">Kommer snart</span>
-          <div class="subject-card-icon">📐</div>
-          <h3>Geometri</h3>
-          <p>Areal, volum, Pytagoras og geometriske bevis</p>
+          <div class="subject-card-icon"><svg width="28" height="28"><use href="#i-integral"/></svg></div>
+          <h3>Analyse / Kalkulus</h3>
+          <p>Grenser, derivasjon, integrasjon, Taylorrekker og konvergens</p>
           <div class="subject-card-meta">
-            <span>📘 6 temaer</span>
+            <span><svg width="14" height="14"><use href="#i-layers"/></svg> Alle nivåer</span>
           </div>
+          <div class="subject-card-path" onclick="event.preventDefault();event.stopPropagation();openPath('analyse')"><svg width="14" height="14"><use href="#i-route"/></svg> Se læringssti</div>
         </div>
-        <div class="subject-card locked reveal reveal-delay-2" style="--card-accent: var(--accent-purple)">
+
+        <!-- Statistikk -->
+        <div class="subject-card locked reveal" style="--card-accent: var(--accent-amber)" data-path="statistikk">
           <span class="coming-soon">Kommer snart</span>
-          <div class="subject-card-icon">📈</div>
-          <h3>Funksjoner</h3>
-          <p>Lineære, kvadratiske, eksponentielle og logaritmiske funksjoner</p>
-          <div class="subject-card-meta">
-            <span>📘 7 temaer</span>
-          </div>
-        </div>
-        <div class="subject-card locked reveal" style="--card-accent: var(--accent-amber)">
-          <span class="coming-soon">Kommer snart</span>
-          <div class="subject-card-icon">🎲</div>
-          <h3>Sannsynlighet</h3>
-          <p>Kombinatorikk, betinget sannsynlighet og stokastiske variabler</p>
-          <div class="subject-card-meta">
-            <span>📘 5 temaer</span>
-          </div>
-        </div>
-        <div class="subject-card locked reveal reveal-delay-1" style="--card-accent: var(--accent-pink)">
-          <span class="coming-soon">Kommer snart</span>
-          <div class="subject-card-icon">📊</div>
-          <h3>Trigonometri</h3>
-          <p>Sinussetningen, cosinussetningen, enhetssirkelen</p>
-          <div class="subject-card-meta">
-            <span>📘 5 temaer</span>
-          </div>
-        </div>
-        <div class="subject-card locked reveal reveal-delay-2" style="--card-accent: var(--accent-green)">
-          <span class="coming-soon">Kommer snart</span>
-          <div class="subject-card-icon">∂</div>
-          <h3>Derivasjon</h3>
-          <p>Grenseverdier, derivasjonsregler, og optimering</p>
-          <div class="subject-card-meta">
-            <span>📘 6 temaer</span>
-          </div>
-        </div>
-        <div class="subject-card locked reveal" style="--card-accent: var(--accent-cyan)">
-          <span class="coming-soon">Kommer snart</span>
-          <div class="subject-card-icon">∫</div>
-          <h3>Integrasjon</h3>
-          <p>Ubestemt og bestemt integral, areal- og volumberegning</p>
-          <div class="subject-card-meta">
-            <span>📘 5 temaer</span>
-          </div>
-        </div>
-        <div class="subject-card locked reveal reveal-delay-1" style="--card-accent: var(--accent-purple)">
-          <span class="coming-soon">Kommer snart</span>
-          <div class="subject-card-icon">⊹</div>
-          <h3>Lineær algebra</h3>
-          <p>Vektorer, matriser, egenverdier og transformasjoner</p>
-          <div class="subject-card-meta">
-            <span>📘 8 temaer</span>
-          </div>
-        </div>
-        <div class="subject-card locked reveal reveal-delay-2" style="--card-accent: var(--accent-amber)">
-          <span class="coming-soon">Kommer snart</span>
-          <div class="subject-card-icon">σ</div>
+          <div class="subject-card-icon"><svg width="28" height="28"><use href="#i-bar-chart"/></svg></div>
           <h3>Statistikk</h3>
-          <p>Sentralmål, spredningsmål, normalfordeling, hypotesetesting</p>
+          <p>Sentralmål, spredningsmål, normalfordeling og hypotesetesting</p>
           <div class="subject-card-meta">
-            <span>📘 6 temaer</span>
+            <span><svg width="14" height="14"><use href="#i-layers"/></svg> Alle nivåer</span>
           </div>
+          <div class="subject-card-path" onclick="event.preventDefault();event.stopPropagation();openPath('statistikk')"><svg width="14" height="14"><use href="#i-route"/></svg> Se læringssti</div>
         </div>
+
+        <!-- Tallteori -->
+        <div class="subject-card locked reveal reveal-delay-1" style="--card-accent: var(--accent-pink)" data-path="tallteori">
+          <span class="coming-soon">Kommer snart</span>
+          <div class="subject-card-icon"><svg width="28" height="28"><use href="#i-hash"/></svg></div>
+          <h3>Tallteori</h3>
+          <p>Primtall, delbarhet, moduloregning og kryptografi</p>
+          <div class="subject-card-meta">
+            <span><svg width="14" height="14"><use href="#i-layers"/></svg> Universitet</span>
+          </div>
+          <div class="subject-card-path" onclick="event.preventDefault();event.stopPropagation();openPath('tallteori')"><svg width="14" height="14"><use href="#i-route"/></svg> Se læringssti</div>
+        </div>
+
+        <!-- Diskret matematikk -->
+        <div class="subject-card locked reveal reveal-delay-2" style="--card-accent: var(--accent-cyan)" data-path="diskret">
+          <span class="coming-soon">Kommer snart</span>
+          <div class="subject-card-icon"><svg width="28" height="28"><use href="#i-nodes"/></svg></div>
+          <h3>Diskret matematikk</h3>
+          <p>Grafteori, kombinatorikk, logikk og relasjoner</p>
+          <div class="subject-card-meta">
+            <span><svg width="14" height="14"><use href="#i-layers"/></svg> Universitet</span>
+          </div>
+          <div class="subject-card-path" onclick="event.preventDefault();event.stopPropagation();openPath('diskret')"><svg width="14" height="14"><use href="#i-route"/></svg> Se læringssti</div>
+        </div>
+
+        <!-- Numeriske metoder -->
+        <div class="subject-card locked reveal" style="--card-accent: var(--accent-green)" data-path="numerisk">
+          <span class="coming-soon">Kommer snart</span>
+          <div class="subject-card-icon"><svg width="28" height="28"><use href="#i-calculator"/></svg></div>
+          <h3>Numeriske metoder</h3>
+          <p>Newtons metode, interpolasjon, numerisk integrasjon og feilanalyse</p>
+          <div class="subject-card-meta">
+            <span><svg width="14" height="14"><use href="#i-layers"/></svg> Universitet</span>
+          </div>
+          <div class="subject-card-path" onclick="event.preventDefault();event.stopPropagation();openPath('numerisk')"><svg width="14" height="14"><use href="#i-route"/></svg> Se læringssti</div>
+        </div>
+
+        <!-- Høyskole/universitet -->
+        <div class="subject-card locked reveal reveal-delay-1" style="--card-accent: var(--accent-purple)" data-path="hoyere">
+          <span class="coming-soon">Kommer snart</span>
+          <div class="subject-card-icon"><svg width="28" height="28"><use href="#i-grad-cap"/></svg></div>
+          <h3>Matematikk — Høyskole/universitet</h3>
+          <p>Generelle universitetstemaer: lineær algebra, analyse og mer</p>
+          <div class="subject-card-meta">
+            <span><svg width="14" height="14"><use href="#i-layers"/></svg> Høyere utdanning</span>
+          </div>
+          <div class="subject-card-path" onclick="event.preventDefault();event.stopPropagation();openPath('hoyere')"><svg width="14" height="14"><use href="#i-route"/></svg> Se læringssti</div>
+        </div>
+
+        <!-- Fysikk -->
+        <div class="subject-card locked reveal reveal-delay-2" style="--card-accent: var(--accent-amber)" data-path="fysikk">
+          <span class="coming-soon">Kommer snart</span>
+          <div class="subject-card-icon"><svg width="28" height="28"><use href="#i-atom"/></svg></div>
+          <h3>Fysikk</h3>
+          <p>Mekanikk, termodynamikk, elektromagnetisme og bølger</p>
+          <div class="subject-card-meta">
+            <span><svg width="14" height="14"><use href="#i-layers"/></svg> VGS / Universitet</span>
+          </div>
+          <div class="subject-card-path" onclick="event.preventDefault();event.stopPropagation();openPath('fysikk')"><svg width="14" height="14"><use href="#i-route"/></svg> Se læringssti</div>
+        </div>
+
+        <!-- Python -->
+        <div class="subject-card locked reveal" style="--card-accent: var(--accent-cyan)" data-path="python">
+          <span class="coming-soon">Kommer snart</span>
+          <div class="subject-card-icon"><svg width="28" height="28"><use href="#i-code"/></svg></div>
+          <h3>Python-programmering</h3>
+          <p>Grunnleggende Python, NumPy, plotting og numerisk matematikk</p>
+          <div class="subject-card-meta">
+            <span><svg width="14" height="14"><use href="#i-layers"/></svg> Alle nivåer</span>
+          </div>
+          <div class="subject-card-path" onclick="event.preventDefault();event.stopPropagation();openPath('python')"><svg width="14" height="14"><use href="#i-route"/></svg> Se læringssti</div>
+        </div>
+
+        <!-- Rubiks Kube -->
+        <div class="subject-card locked reveal reveal-delay-1" style="--card-accent: var(--accent-pink)" data-path="rubiks">
+          <span class="coming-soon">Kommer snart</span>
+          <div class="subject-card-icon"><svg width="28" height="28"><use href="#i-cube"/></svg></div>
+          <h3>Rubiks Kube</h3>
+          <p>Lær å løse kuben steg for steg — nybegynner til avansert</p>
+          <div class="subject-card-meta">
+            <span><svg width="14" height="14"><use href="#i-layers"/></svg> Hobby</span>
+          </div>
+          <div class="subject-card-path" onclick="event.preventDefault();event.stopPropagation();openPath('rubiks')"><svg width="14" height="14"><use href="#i-route"/></svg> Se læringssti</div>
+        </div>
+
+        <!-- UDL Info -->
+        <div class="subject-card locked reveal reveal-delay-2" style="--card-accent: var(--accent-green)" data-path="udl-info">
+          <span class="coming-soon">Kommer snart</span>
+          <div class="subject-card-icon"><svg width="28" height="28"><use href="#i-info"/></svg></div>
+          <h3>Informasjon om UDL</h3>
+          <p>Sammenligning, ressurser og tips fra UDL-plattformen</p>
+          <div class="subject-card-meta">
+            <span><svg width="14" height="14"><use href="#i-book"/></svg> Info</span>
+          </div>
+          <div class="subject-card-path" onclick="event.preventDefault();event.stopPropagation();openPath('udl-info')"><svg width="14" height="14"><use href="#i-route"/></svg> Se læringssti</div>
+        </div>
+
+        <!-- Alt annet -->
+        <div class="subject-card locked reveal" style="--card-accent: var(--accent-purple)" data-path="annet">
+          <span class="coming-soon">Kommer snart</span>
+          <div class="subject-card-icon"><svg width="28" height="28"><use href="#i-chat"/></svg></div>
+          <h3>Alt annet</h3>
+          <p>Spør AI-tutoren om hva som helst — vi hjelper med det meste!</p>
+          <div class="subject-card-meta">
+            <span><svg width="14" height="14"><use href="#i-robot"/></svg> AI-hjelp</span>
+          </div>
+          <div class="subject-card-path" onclick="event.preventDefault();event.stopPropagation();openPath('annet')"><svg width="14" height="14"><use href="#i-route"/></svg> Se læringssti</div>
+        </div>
+
       </div>
     </div>
   </section>
@@ -179,17 +397,17 @@
       </p>
       <div class="feature-grid">
         <div class="feature-card reveal">
-          <div class="feature-icon green">🎨</div>
+          <div class="feature-icon green"><svg width="28" height="28"><use href="#i-eye"/></svg></div>
           <h3>Designet for fokus</h3>
           <p>Mørkt, rolig grensesnitt som ikke distraherer. Ingen reklame, ingen rot — bare matte.</p>
         </div>
         <div class="feature-card reveal reveal-delay-1">
-          <div class="feature-icon cyan">⚡</div>
+          <div class="feature-icon cyan"><svg width="28" height="28"><use href="#i-lightning"/></svg></div>
           <h3>Interaktive oppgaver</h3>
           <p>Øv med oppgaver som gir umiddelbar tilbakemelding, steg-for-steg-løsninger og hint. Tjen XP og hold streaken din.</p>
         </div>
         <div class="feature-card reveal reveal-delay-2">
-          <div class="feature-icon purple">🤖</div>
+          <div class="feature-icon purple"><svg width="28" height="28"><use href="#i-robot"/></svg></div>
           <h3>AI-tutor</h3>
           <p>Lim inn et mattestykke og få forklaring på norsk. Velg «forklar som om jeg er 5 år»-modus for ekstra enkle forklaringer.</p>
         </div>
@@ -214,7 +432,7 @@
           <div class="stat-label">Universitet</div>
         </div>
         <div class="stat-item reveal reveal-delay-3">
-          <div class="stat-number">∞</div>
+          <div class="stat-number">&infin;</div>
           <div class="stat-label">Gratis for alltid</div>
         </div>
       </div>
@@ -226,7 +444,7 @@
     <div class="container">
       <div class="footer-inner">
         <div class="footer-copy">
-          © 2026 MatteKoden. Gratis matte for alle.
+          &copy; 2026 MatteKoden. Gratis matte for alle.
         </div>
         <div class="footer-links">
           <a href="#fag">Fag</a>
@@ -236,6 +454,37 @@
     </div>
   </footer>
 
+  <!-- Learning Path Modal -->
+  <div class="path-modal-overlay" id="pathOverlay">
+    <div class="path-modal">
+      <button class="path-modal-close" id="pathClose"><svg width="18" height="18"><use href="#i-x"/></svg></button>
+      <div id="pathContent"></div>
+    </div>
+  </div>
+
   <script src="js/app.js"></script>
+  <script src="js/learning-paths.js"></script>
+  <script>
+    // Learning path modal
+    function openPath(key) {
+      const overlay = document.getElementById('pathOverlay');
+      const content = document.getElementById('pathContent');
+      content.innerHTML = renderLearningPath(key);
+      overlay.classList.add('open');
+    }
+    document.getElementById('pathClose').addEventListener('click', () => {
+      document.getElementById('pathOverlay').classList.remove('open');
+    });
+    document.getElementById('pathOverlay').addEventListener('click', (e) => {
+      if (e.target === e.currentTarget) {
+        e.currentTarget.classList.remove('open');
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        document.getElementById('pathOverlay').classList.remove('open');
+      }
+    });
+  </script>
 </body>
 </html>

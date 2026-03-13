@@ -656,7 +656,7 @@ ul, ol { list-style: none; }
   color: var(--text-secondary);
 }
 .tip-box::before {
-  content: '💡 Tips';
+  content: 'Tips';
   display: block;
   font-family: var(--font-mono);
   font-size: 0.7rem;
@@ -1175,6 +1175,164 @@ ul, ol { list-style: none; }
   font-family: var(--font-mono);
   font-size: 0.75rem;
   color: var(--accent-purple);
+}
+
+/* ============================================
+   LEARNING PATHS
+   ============================================ */
+.path-modal-overlay {
+  position: fixed; inset: 0; z-index: 150;
+  background: rgba(6,6,11,0.85);
+  backdrop-filter: blur(8px);
+  display: flex; align-items: center; justify-content: center;
+  padding: 24px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+.path-modal-overlay.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+.path-modal {
+  background: var(--bg-base);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-xl);
+  max-width: 520px;
+  width: 100%;
+  max-height: 80vh;
+  overflow-y: auto;
+  transform: translateY(16px) scale(0.96);
+  transition: transform 0.3s var(--ease-spring);
+}
+.path-modal-overlay.open .path-modal {
+  transform: translateY(0) scale(1);
+}
+.path-modal-close {
+  position: absolute;
+  top: 16px; right: 16px;
+  width: 36px; height: 36px;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--bg-raised);
+  border: 1px solid var(--glass-border);
+  border-radius: 50%;
+  font-size: 1rem;
+  color: var(--text-secondary);
+  transition: all 0.2s;
+}
+.path-modal-close:hover {
+  border-color: var(--glass-border-hover);
+  color: var(--text-primary);
+}
+
+.learning-path { padding: 32px; position: relative; }
+.path-header { margin-bottom: 28px; }
+.path-title {
+  font-family: var(--font-display);
+  font-size: 1.4rem; font-weight: 700;
+  margin-bottom: 8px;
+}
+.path-desc {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+.path-prereq {
+  margin-top: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--accent-amber);
+  padding: 6px 12px;
+  background: rgba(255,184,0,0.06);
+  border: 1px solid rgba(255,184,0,0.1);
+  border-radius: var(--radius-sm);
+  display: inline-block;
+}
+.path-steps {
+  display: flex;
+  flex-direction: column;
+}
+.path-step {
+  display: flex;
+  gap: 16px;
+  position: relative;
+}
+.path-step-connector {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 20px;
+  flex-shrink: 0;
+}
+.path-step-dot {
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  background: var(--bg-raised);
+  border: 2px solid var(--text-muted);
+  flex-shrink: 0;
+  z-index: 1;
+  transition: all 0.2s;
+}
+.path-step-active .path-step-dot {
+  border-color: var(--accent-green);
+  background: rgba(0,255,135,0.15);
+  box-shadow: 0 0 8px rgba(0,255,135,0.2);
+}
+.path-step-line {
+  width: 2px;
+  flex: 1;
+  background: var(--glass-border);
+  margin: 4px 0;
+}
+.path-step-content {
+  padding-bottom: 20px;
+}
+.path-step:last-child .path-step-content { padding-bottom: 0; }
+.path-step-title {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+.path-step-active .path-step-title {
+  color: var(--accent-green);
+}
+.path-step-desc {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* Subject card path indicator */
+.subject-card-path {
+  display: flex; align-items: center; gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.subject-card-path:hover { color: var(--accent-cyan); }
+.subject-card-path .path-icon {
+  display: flex;
+}
+.subject-card-path .path-icon svg {
+  width: 14px; height: 14px;
+}
+
+/* ============================================
+   SVG ICON CONTAINERS
+   ============================================ */
+.subject-card-icon svg,
+.feature-icon svg,
+.nav-xp svg {
+  width: 24px; height: 24px;
+}
+.subject-card-icon {
+  color: var(--card-accent, var(--accent-green));
+}
+.feature-icon svg {
+  width: 28px; height: 28px;
 }
 
 /* ============================================

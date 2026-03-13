@@ -19,7 +19,7 @@
         <a href="../../index.html">Hjem</a>
         <a href="../../index.html#fag">Fag</a>
         <div class="nav-xp" id="navXp">
-          <span class="xp-icon">⚡</span>
+          <span class="xp-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
           <span id="totalXp">0 XP</span>
         </div>
       </div>
@@ -40,8 +40,8 @@
               <div class="progress-bar-fill" id="subjectProgress" style="width: 0%"></div>
             </div>
             <span class="progress-text" id="progressText">0% fullført</span>
-            <span class="streak-badge" id="streakBadge" style="display:none">🔥 <span id="streakCount">0</span> dager</span>
-            <span class="level-badge" id="levelBadge">⭐ Nivå <span id="levelNum">1</span></span>
+            <span class="streak-badge" id="streakBadge" style="display:none"><span id="streakCount">0</span> dager streak</span>
+            <span class="level-badge" id="levelBadge">Nivå <span id="levelNum">1</span></span>
           </div>
         </div>
       </div>
@@ -64,21 +64,25 @@
   </div>
 
   <!-- AI Tutor -->
-  <button class="tutor-toggle" id="tutorToggle" aria-label="AI-tutor">🤖</button>
+  <button class="tutor-toggle" id="tutorToggle" aria-label="AI-tutor">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="12" rx="3"/><line x1="12" y1="8" x2="12" y2="4"/><circle cx="12" cy="3" r="1"/><circle cx="9" cy="14" r="1.5" fill="currentColor"/><circle cx="15" cy="14" r="1.5" fill="currentColor"/></svg>
+  </button>
   <div class="tutor-panel" id="tutorPanel">
     <div class="tutor-header">
       <div class="tutor-header-left">
-        <div class="tutor-avatar">🤖</div>
+        <div class="tutor-avatar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="12" rx="3"/><line x1="12" y1="8" x2="12" y2="4"/><circle cx="12" cy="3" r="1"/><circle cx="9" cy="14" r="1.5" fill="currentColor"/><circle cx="15" cy="14" r="1.5" fill="currentColor"/></svg>
+        </div>
         <div>
           <h3>MatteKoden AI</h3>
           <div class="tutor-status">Online</div>
         </div>
       </div>
-      <button class="tutor-mode-toggle" id="tutorMode">👶 Enkel modus</button>
+      <button class="tutor-mode-toggle" id="tutorMode">Enkel modus</button>
     </div>
     <div class="tutor-messages" id="tutorMessages">
       <div class="tutor-msg bot">
-        Hei! 👋 Jeg er MatteKoden-tutoren. Lim inn en oppgave eller spør meg om hva som helst innen matte!
+        Hei! Jeg er MatteKoden-tutoren. Lim inn en oppgave eller spør meg om hva som helst innen matte.
       </div>
     </div>
     <div class="tutor-input-area">
@@ -148,9 +152,9 @@
         const main = document.getElementById('mainContent');
         main.innerHTML = `
           <div class="tabs">
-            <button class="tab-btn active" data-tab="theory">📖 Teori</button>
-            <button class="tab-btn" data-tab="exercises">✏️ Oppgaver</button>
-            <button class="tab-btn" data-tab="quiz">🧠 Quiz</button>
+            <button class="tab-btn active" data-tab="theory">Teori</button>
+            <button class="tab-btn" data-tab="exercises">Oppgaver</button>
+            <button class="tab-btn" data-tab="quiz">Quiz</button>
           </div>
 
           <div class="tab-panel active" id="panel-theory">
@@ -227,7 +231,7 @@
               <button class="btn-check" data-idx="${i}" ${completed ? 'disabled' : ''}>Sjekk</button>
             </div>
             <div class="exercise-feedback" id="feedback-${i}"></div>
-            <button class="btn-hint" data-idx="${i}">💡 Hint</button>
+            <button class="btn-hint" data-idx="${i}">Hint</button>
             <div class="hint-text" id="hint-${i}">${ex.hint}</div>
             <div class="solution-steps" id="solution-${i}">
               <h4>Løsning steg for steg</h4>
@@ -251,7 +255,7 @@
 
             if (correct) {
               fb.className = 'exercise-feedback show correct-feedback';
-              fb.textContent = '✅ Riktig! Bra jobba!';
+              fb.textContent = 'Riktig! Bra jobba!';
               card.classList.add('correct');
               input.classList.add('correct-input');
               input.disabled = true;
@@ -262,7 +266,7 @@
               this.updateProgress();
             } else {
               fb.className = 'exercise-feedback show incorrect-feedback';
-              fb.textContent = '❌ Ikke helt riktig. Prøv igjen!';
+              fb.textContent = 'Ikke helt riktig. Prøv igjen!';
               input.classList.add('incorrect-input');
               setTimeout(() => input.classList.remove('incorrect-input'), 600);
             }
@@ -360,7 +364,7 @@
         const topicKey = 'algebra/' + topic.id;
 
         let scoreClass = 'great';
-        let message = 'Fantastisk! Du mestrer dette temaet! 🎉';
+        let message = 'Fantastisk! Du mestrer dette temaet!';
         let xp = 50;
         if (pct < 80) { scoreClass = 'ok'; message = 'Bra innsats! Øv litt mer for å mestre det.'; xp = 25; }
         if (pct < 50) { scoreClass = 'bad'; message = 'Ikke gi opp! Les teorien og prøv igjen.'; xp = 10; }
