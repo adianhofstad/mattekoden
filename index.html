@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MatteKoden — Gratis matte for alle nivåer</title>
+  <meta name="description" content="Norges beste gratis matteplattform. Interaktive oppgaver, AI-hjelp og forklaringer for ungdomsskole, VGS og universitet.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>∑</text></svg>">
+</head>
+<body>
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <span class="bracket">{</span>MatteKoden<span class="bracket">}</span>
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="#fag">Fag</a>
+        <a href="#funksjoner">Funksjoner</a>
+        <a href="fag/algebra/index.html">Algebra</a>
+        <div class="nav-xp" id="navXp">
+          <span class="xp-icon">⚡</span>
+          <span id="totalXp">0 XP</span>
+        </div>
+      </div>
+      <button class="nav-mobile-toggle" id="mobileToggle" aria-label="Meny">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="container hero-content">
+      <div class="hero-badge reveal">
+        <span class="pulse"></span>
+        100% gratis — ingen innlogging
+      </div>
+      <h1 class="reveal reveal-delay-1">
+        Matte som faktisk<br>
+        <span class="gradient-text">gir mening.</span>
+      </h1>
+      <p class="reveal reveal-delay-2">
+        Interaktive oppgaver, steg-for-steg-forklaringer og en AI-tutor som svarer på alt. Fra ungdomsskole til universitet — på norsk.
+      </p>
+      <div class="hero-actions reveal reveal-delay-3">
+        <a href="#fag" class="btn-primary">
+          Kom i gang →
+        </a>
+        <a href="fag/algebra/index.html" class="btn-secondary">
+          Prøv Algebra
+        </a>
+      </div>
+      <div class="hero-stats reveal reveal-delay-4">
+        <div class="hero-stat">
+          <div class="hero-stat-value">9+</div>
+          <div class="hero-stat-label">Fagområder</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-value">50+</div>
+          <div class="hero-stat-label">Temaer</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-value">200+</div>
+          <div class="hero-stat-label">Oppgaver</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-value">AI</div>
+          <div class="hero-stat-label">Tutor innebygd</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUBJECTS -->
+  <section class="subjects" id="fag">
+    <div class="container">
+      <div class="section-label reveal">Fagområder</div>
+      <h2 class="section-title reveal">Velg fag og begynn å øve</h2>
+      <p class="section-desc reveal">
+        Fra grunnleggende algebra til avansert lineær algebra. Hvert tema har teori, interaktive oppgaver og quiz.
+      </p>
+      <div class="subject-grid">
+        <a href="fag/algebra/index.html" class="subject-card reveal" style="--card-accent: var(--accent-green)">
+          <div class="subject-card-icon">∑</div>
+          <h3>Algebra</h3>
+          <p>Uttrykk, likninger, faktorisering og formler</p>
+          <div class="subject-card-meta">
+            <span>📘 5 temaer</span>
+            <span>✏️ 15 oppgaver</span>
+          </div>
+        </a>
+        <div class="subject-card locked reveal reveal-delay-1" style="--card-accent: var(--accent-cyan)">
+          <span class="coming-soon">Kommer snart</span>
+          <div class="subject-card-icon">📐</div>
+          <h3>Geometri</h3>
+          <p>Areal, volum, Pytagoras og geometriske bevis</p>
+          <div class="subject-card-meta">
+            <span>📘 6 temaer</span>
+          </div>
+        </div>
+        <div class="subject-card locked reveal reveal-delay-2" style="--card-accent: var(--accent-purple)">
+          <span class="coming-soon">Kommer snart</span>
+          <div class="subject-card-icon">📈</div>
+          <h3>Funksjoner</h3>
+          <p>Lineære, kvadratiske, eksponentielle og logaritmiske funksjoner</p>
+          <div class="subject-card-meta">
+            <span>📘 7 temaer</span>
+          </div>
+        </div>
+        <div class="subject-card locked reveal" style="--card-accent: var(--accent-amber)">
+          <span class="coming-soon">Kommer snart</span>
+          <div class="subject-card-icon">🎲</div>
+          <h3>Sannsynlighet</h3>
+          <p>Kombinatorikk, betinget sannsynlighet og stokastiske variabler</p>
+          <div class="subject-card-meta">
+            <span>📘 5 temaer</span>
+          </div>
+        </div>
+        <div class="subject-card locked reveal reveal-delay-1" style="--card-accent: var(--accent-pink)">
+          <span class="coming-soon">Kommer snart</span>
+          <div class="subject-card-icon">📊</div>
+          <h3>Trigonometri</h3>
+          <p>Sinussetningen, cosinussetningen, enhetssirkelen</p>
+          <div class="subject-card-meta">
+            <span>📘 5 temaer</span>
+          </div>
+        </div>
+        <div class="subject-card locked reveal reveal-delay-2" style="--card-accent: var(--accent-green)">
+          <span class="coming-soon">Kommer snart</span>
+          <div class="subject-card-icon">∂</div>
+          <h3>Derivasjon</h3>
+          <p>Grenseverdier, derivasjonsregler, og optimering</p>
+          <div class="subject-card-meta">
+            <span>📘 6 temaer</span>
+          </div>
+        </div>
+        <div class="subject-card locked reveal" style="--card-accent: var(--accent-cyan)">
+          <span class="coming-soon">Kommer snart</span>
+          <div class="subject-card-icon">∫</div>
+          <h3>Integrasjon</h3>
+          <p>Ubestemt og bestemt integral, areal- og volumberegning</p>
+          <div class="subject-card-meta">
+            <span>📘 5 temaer</span>
+          </div>
+        </div>
+        <div class="subject-card locked reveal reveal-delay-1" style="--card-accent: var(--accent-purple)">
+          <span class="coming-soon">Kommer snart</span>
+          <div class="subject-card-icon">⊹</div>
+          <h3>Lineær algebra</h3>
+          <p>Vektorer, matriser, egenverdier og transformasjoner</p>
+          <div class="subject-card-meta">
+            <span>📘 8 temaer</span>
+          </div>
+        </div>
+        <div class="subject-card locked reveal reveal-delay-2" style="--card-accent: var(--accent-amber)">
+          <span class="coming-soon">Kommer snart</span>
+          <div class="subject-card-icon">σ</div>
+          <h3>Statistikk</h3>
+          <p>Sentralmål, spredningsmål, normalfordeling, hypotesetesting</p>
+          <div class="subject-card-meta">
+            <span>📘 6 temaer</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features" id="funksjoner">
+    <div class="container">
+      <div class="section-label reveal">Hvorfor MatteKoden</div>
+      <h2 class="section-title reveal">Bygget for å forstå, ikke bare bestå</h2>
+      <p class="section-desc reveal">
+        Tre ting som gjør MatteKoden til noe helt annet enn en vanlig matteside.
+      </p>
+      <div class="feature-grid">
+        <div class="feature-card reveal">
+          <div class="feature-icon green">🎨</div>
+          <h3>Designet for fokus</h3>
+          <p>Mørkt, rolig grensesnitt som ikke distraherer. Ingen reklame, ingen rot — bare matte.</p>
+        </div>
+        <div class="feature-card reveal reveal-delay-1">
+          <div class="feature-icon cyan">⚡</div>
+          <h3>Interaktive oppgaver</h3>
+          <p>Øv med oppgaver som gir umiddelbar tilbakemelding, steg-for-steg-løsninger og hint. Tjen XP og hold streaken din.</p>
+        </div>
+        <div class="feature-card reveal reveal-delay-2">
+          <div class="feature-icon purple">🤖</div>
+          <h3>AI-tutor</h3>
+          <p>Lim inn et mattestykke og få forklaring på norsk. Velg «forklar som om jeg er 5 år»-modus for ekstra enkle forklaringer.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats-bar">
+    <div class="container">
+      <div class="stats-bar-inner">
+        <div class="stat-item reveal">
+          <div class="stat-number">1P · 1T</div>
+          <div class="stat-label">VGS-nivåer</div>
+        </div>
+        <div class="stat-item reveal reveal-delay-1">
+          <div class="stat-number">R1 · R2</div>
+          <div class="stat-label">Realfag</div>
+        </div>
+        <div class="stat-item reveal reveal-delay-2">
+          <div class="stat-number">UNI</div>
+          <div class="stat-label">Universitet</div>
+        </div>
+        <div class="stat-item reveal reveal-delay-3">
+          <div class="stat-number">∞</div>
+          <div class="stat-label">Gratis for alltid</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-copy">
+          © 2026 MatteKoden. Gratis matte for alle.
+        </div>
+        <div class="footer-links">
+          <a href="#fag">Fag</a>
+          <a href="#funksjoner">Funksjoner</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Algebra — MatteKoden</title>
+  <meta name="description" content="Lær algebra med interaktive oppgaver, forklaringer og quiz. Fra uttrykk til formler.">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>∑</text></svg>">
+</head>
+<body>
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="../../index.html" class="nav-logo">
+        <span class="bracket">{</span>MatteKoden<span class="bracket">}</span>
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="../../index.html">Hjem</a>
+        <a href="../../index.html#fag">Fag</a>
+        <div class="nav-xp" id="navXp">
+          <span class="xp-icon">⚡</span>
+          <span id="totalXp">0 XP</span>
+        </div>
+      </div>
+      <button class="nav-mobile-toggle" id="mobileToggle" aria-label="Meny">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="subject-page">
+    <!-- Subject Header -->
+    <div class="subject-header">
+      <div class="container-wide">
+        <div class="subject-header-inner">
+          <h1>∑ Algebra</h1>
+          <div class="subject-progress">
+            <div class="progress-bar-bg">
+              <div class="progress-bar-fill" id="subjectProgress" style="width: 0%"></div>
+            </div>
+            <span class="progress-text" id="progressText">0% fullført</span>
+            <span class="streak-badge" id="streakBadge" style="display:none">🔥 <span id="streakCount">0</span> dager</span>
+            <span class="level-badge" id="levelBadge">⭐ Nivå <span id="levelNum">1</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container-wide">
+      <div class="subject-body">
+        <!-- Sidebar -->
+        <aside class="subject-sidebar" id="sidebar">
+          <div class="sidebar-label">Temaer</div>
+          <!-- Filled by JS -->
+        </aside>
+
+        <!-- Main -->
+        <main class="subject-main" id="mainContent">
+          <!-- Filled by JS -->
+        </main>
+      </div>
+    </div>
+  </div>
+
+  <!-- AI Tutor -->
+  <button class="tutor-toggle" id="tutorToggle" aria-label="AI-tutor">🤖</button>
+  <div class="tutor-panel" id="tutorPanel">
+    <div class="tutor-header">
+      <div class="tutor-header-left">
+        <div class="tutor-avatar">🤖</div>
+        <div>
+          <h3>MatteKoden AI</h3>
+          <div class="tutor-status">Online</div>
+        </div>
+      </div>
+      <button class="tutor-mode-toggle" id="tutorMode">👶 Enkel modus</button>
+    </div>
+    <div class="tutor-messages" id="tutorMessages">
+      <div class="tutor-msg bot">
+        Hei! 👋 Jeg er MatteKoden-tutoren. Lim inn en oppgave eller spør meg om hva som helst innen matte!
+      </div>
+    </div>
+    <div class="tutor-input-area">
+      <input type="text" class="tutor-input" id="tutorInput" placeholder="Skriv et mattespørsmål...">
+      <button class="tutor-send" id="tutorSend">Send</button>
+    </div>
+  </div>
+
+  <!-- XP Toast -->
+  <div class="xp-toast" id="xpToast"></div>
+
+  <script src="../../js/app.js"></script>
+  <script src="../../js/algebra-data.js"></script>
+  <script src="../../js/tutor.js"></script>
+  <script>
+    /* ============================================
+       Algebra Page Controller
+       ============================================ */
+    const AlgebraPage = {
+      currentTopic: 0,
+      currentTab: 'theory',
+
+      init() {
+        this.buildSidebar();
+        this.loadTopic(0);
+        this.updateProgress();
+        TutorChat.init();
+
+        // Update gamification badges
+        const streak = Progress.data.streak;
+        if (streak > 1) {
+          document.getElementById('streakBadge').style.display = '';
+          document.getElementById('streakCount').textContent = streak;
+        }
+        document.getElementById('levelNum').textContent = Progress.data.level;
+      },
+
+      buildSidebar() {
+        const sidebar = document.getElementById('sidebar');
+        const label = sidebar.querySelector('.sidebar-label');
+        ALGEBRA_TOPICS.forEach((topic, i) => {
+          const el = document.createElement('div');
+          el.className = 'sidebar-topic' + (i === 0 ? ' active' : '');
+          const key = 'algebra/' + topic.id;
+          const done = Progress.isTopicComplete(key);
+          if (done) el.classList.add('completed');
+          el.innerHTML = `
+            <span class="topic-num">${done ? '✓' : (i + 1)}</span>
+            <span>${topic.title}</span>
+          `;
+          el.addEventListener('click', () => this.loadTopic(i));
+          sidebar.appendChild(el);
+        });
+      },
+
+      loadTopic(index) {
+        this.currentTopic = index;
+        this.currentTab = 'theory';
+        const topic = ALGEBRA_TOPICS[index];
+
+        // Update sidebar active state
+        document.querySelectorAll('.sidebar-topic').forEach((el, i) => {
+          el.classList.toggle('active', i === index);
+        });
+
+        // Build main content
+        const main = document.getElementById('mainContent');
+        main.innerHTML = `
+          <div class="tabs">
+            <button class="tab-btn active" data-tab="theory">📖 Teori</button>
+            <button class="tab-btn" data-tab="exercises">✏️ Oppgaver</button>
+            <button class="tab-btn" data-tab="quiz">🧠 Quiz</button>
+          </div>
+
+          <div class="tab-panel active" id="panel-theory">
+            <div class="theory-content">${topic.theory}</div>
+          </div>
+
+          <div class="tab-panel" id="panel-exercises">
+            <div class="exercise-list" id="exerciseList"></div>
+          </div>
+
+          <div class="tab-panel" id="panel-quiz">
+            <div class="quiz-intro" id="quizIntro">
+              <h2>Quiz: ${topic.title}</h2>
+              <p>${topic.quiz.length} spørsmål — Test kunnskapene dine!</p>
+              <button class="btn-start-quiz" id="startQuiz">Start quiz →</button>
+            </div>
+            <div class="quiz-container" id="quizContainer">
+              <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="quizProgressFill"></div></div>
+              <div id="quizQuestionArea"></div>
+              <div class="quiz-nav">
+                <button class="btn-next-q" id="nextQ">Neste →</button>
+              </div>
+            </div>
+            <div class="quiz-results" id="quizResults"></div>
+          </div>
+        `;
+
+        // Tab switching
+        main.querySelectorAll('.tab-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            this.switchTab(btn.dataset.tab);
+          });
+        });
+
+        this.buildExercises(topic);
+        this.buildQuiz(topic);
+
+        // Scroll to top
+        main.scrollTop = 0;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      },
+
+      switchTab(tab) {
+        this.currentTab = tab;
+        document.querySelectorAll('.tab-btn').forEach(b =>
+          b.classList.toggle('active', b.dataset.tab === tab)
+        );
+        document.querySelectorAll('.tab-panel').forEach(p =>
+          p.classList.toggle('active', p.id === 'panel-' + tab)
+        );
+      },
+
+      buildExercises(topic) {
+        const list = document.getElementById('exerciseList');
+        const topicKey = 'algebra/' + topic.id;
+
+        topic.exercises.forEach((ex, i) => {
+          const completed = Progress.data.completed[topicKey]?.exercises?.[i];
+          const diffClass = ex.difficulty === 'easy' ? 'difficulty-easy' :
+                           ex.difficulty === 'medium' ? 'difficulty-medium' : 'difficulty-hard';
+          const diffLabel = ex.difficulty === 'easy' ? 'Enkel' :
+                           ex.difficulty === 'medium' ? 'Middels' : 'Vanskelig';
+
+          const card = document.createElement('div');
+          card.className = 'exercise-card' + (completed ? ' correct' : '');
+          card.innerHTML = `
+            <div class="exercise-header">
+              <span class="exercise-num">Oppgave ${i + 1}</span>
+              <span class="exercise-difficulty ${diffClass}">${diffLabel}</span>
+            </div>
+            <div class="exercise-question">${ex.question}</div>
+            <div class="exercise-input-row">
+              <input type="text" class="exercise-input" placeholder="Skriv svaret ditt..." data-idx="${i}" ${completed ? 'disabled value="✓ Riktig"' : ''}>
+              <button class="btn-check" data-idx="${i}" ${completed ? 'disabled' : ''}>Sjekk</button>
+            </div>
+            <div class="exercise-feedback" id="feedback-${i}"></div>
+            <button class="btn-hint" data-idx="${i}">💡 Hint</button>
+            <div class="hint-text" id="hint-${i}">${ex.hint}</div>
+            <div class="solution-steps" id="solution-${i}">
+              <h4>Løsning steg for steg</h4>
+              ${ex.steps.map((s, si) => `<div class="step"><span class="step-num">${si + 1}.</span><span>${s}</span></div>`).join('')}
+            </div>
+          `;
+          list.appendChild(card);
+
+          // Check answer
+          const checkBtn = card.querySelector('.btn-check');
+          const input = card.querySelector('.exercise-input');
+
+          const doCheck = () => {
+            if (completed || checkBtn.disabled) return;
+            const val = input.value.replace(/\s/g, '').toLowerCase();
+            const correct = val === ex.answer.replace(/\s/g, '').toLowerCase() ||
+                          (ex.acceptAlso || []).some(a => val === a.replace(/\s/g, '').toLowerCase());
+
+            const fb = document.getElementById('feedback-' + i);
+            const sol = document.getElementById('solution-' + i);
+
+            if (correct) {
+              fb.className = 'exercise-feedback show correct-feedback';
+              fb.textContent = '✅ Riktig! Bra jobba!';
+              card.classList.add('correct');
+              input.classList.add('correct-input');
+              input.disabled = true;
+              checkBtn.disabled = true;
+              sol.classList.add('show');
+              Progress.markExercise(topicKey, i);
+              Progress.addXP(10);
+              this.updateProgress();
+            } else {
+              fb.className = 'exercise-feedback show incorrect-feedback';
+              fb.textContent = '❌ Ikke helt riktig. Prøv igjen!';
+              input.classList.add('incorrect-input');
+              setTimeout(() => input.classList.remove('incorrect-input'), 600);
+            }
+          };
+
+          checkBtn.addEventListener('click', doCheck);
+          input.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') doCheck();
+          });
+
+          // Hint toggle
+          card.querySelector('.btn-hint').addEventListener('click', () => {
+            document.getElementById('hint-' + i).classList.toggle('show');
+          });
+        });
+      },
+
+      // --- Quiz ---
+      quizState: { current: 0, score: 0, answered: false },
+
+      buildQuiz(topic) {
+        this.quizState = { current: 0, score: 0, answered: false };
+
+        document.getElementById('startQuiz').addEventListener('click', () => {
+          document.getElementById('quizIntro').style.display = 'none';
+          document.getElementById('quizContainer').classList.add('active');
+          this.showQuizQuestion(topic);
+        });
+
+        document.getElementById('nextQ').addEventListener('click', () => {
+          this.quizState.current++;
+          if (this.quizState.current >= topic.quiz.length) {
+            this.showQuizResults(topic);
+          } else {
+            this.quizState.answered = false;
+            this.showQuizQuestion(topic);
+          }
+        });
+      },
+
+      showQuizQuestion(topic) {
+        const q = topic.quiz[this.quizState.current];
+        const total = topic.quiz.length;
+        const idx = this.quizState.current;
+
+        document.getElementById('quizProgressFill').style.width =
+          ((idx / total) * 100) + '%';
+
+        const area = document.getElementById('quizQuestionArea');
+        const letters = ['A', 'B', 'C', 'D'];
+        area.innerHTML = `
+          <div class="quiz-question-card">
+            <div class="quiz-q-num">Spørsmål ${idx + 1} av ${total}</div>
+            <div class="quiz-q-text">${q.question}</div>
+            <div class="quiz-options">
+              ${q.options.map((opt, oi) => `
+                <button class="quiz-option" data-oi="${oi}">
+                  <span class="option-letter">${letters[oi]}</span>
+                  <span>${opt}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+
+        document.getElementById('nextQ').classList.remove('show');
+
+        area.querySelectorAll('.quiz-option').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (this.quizState.answered) return;
+            this.quizState.answered = true;
+
+            const chosen = parseInt(btn.dataset.oi);
+            const isCorrect = chosen === q.correct;
+
+            // Mark options
+            area.querySelectorAll('.quiz-option').forEach((b, bi) => {
+              b.classList.add('disabled');
+              if (bi === q.correct) b.classList.add('correct-option');
+              if (bi === chosen && !isCorrect) b.classList.add('wrong-option');
+            });
+
+            if (isCorrect) this.quizState.score++;
+            document.getElementById('nextQ').classList.add('show');
+          });
+        });
+      },
+
+      showQuizResults(topic) {
+        document.getElementById('quizContainer').classList.remove('active');
+        const results = document.getElementById('quizResults');
+        const score = this.quizState.score;
+        const total = topic.quiz.length;
+        const pct = Math.round((score / total) * 100);
+        const topicKey = 'algebra/' + topic.id;
+
+        let scoreClass = 'great';
+        let message = 'Fantastisk! Du mestrer dette temaet! 🎉';
+        let xp = 50;
+        if (pct < 80) { scoreClass = 'ok'; message = 'Bra innsats! Øv litt mer for å mestre det.'; xp = 25; }
+        if (pct < 50) { scoreClass = 'bad'; message = 'Ikke gi opp! Les teorien og prøv igjen.'; xp = 10; }
+
+        results.classList.add('active');
+        results.innerHTML = `
+          <div class="quiz-score ${scoreClass}">${score}/${total}</div>
+          <p>${message}</p>
+          <div class="quiz-xp-earned">+${xp} XP opptjent!</div>
+          <button class="btn-retry" onclick="location.reload()">Prøv igjen</button>
+        `;
+
+        Progress.markQuiz(topicKey, score);
+        Progress.addXP(xp);
+        this.updateProgress();
+      },
+
+      updateProgress() {
+        const topicIds = ALGEBRA_TOPICS.map(t => t.id);
+        const pct = Progress.getSubjectProgress('algebra', topicIds);
+        document.getElementById('subjectProgress').style.width = pct + '%';
+        document.getElementById('progressText').textContent = pct + '% fullført';
+        document.getElementById('levelNum').textContent = Progress.data.level;
+
+        // Update sidebar check marks
+        document.querySelectorAll('.sidebar-topic').forEach((el, i) => {
+          const key = 'algebra/' + ALGEBRA_TOPICS[i].id;
+          const done = Progress.isTopicComplete(key);
+          if (done) {
+            el.classList.add('completed');
+            el.querySelector('.topic-num').textContent = '✓';
+          }
+        });
+      }
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+      AlgebraPage.init();
+    });
+  </script>
+</body>
+</html>
